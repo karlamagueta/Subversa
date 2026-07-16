@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candidaturas e Recrutamento — Subversa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,700;1,900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --black: #101010; --gold: #FFD700; --pink: #FF1493; --cyan: #00CED1;
+  --white: #FFFFFF; --offwhite: #FFFDF5;
+  --font-display: 'Bangers', cursive;
+  --font-body: 'Barlow Condensed', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --border: 3px solid var(--black);
+  --border-thick: 5px solid var(--black);
+  --shadow: 6px 6px 0px var(--black);
+}
+html { scroll-behavior: smooth; }
+body { background: var(--offwhite); color: var(--black); font-family: var(--font-body); overflow-x: hidden; }
+body::before {
+  content: ''; position: fixed; inset: 0;
+  background-image: radial-gradient(circle, rgba(0,0,0,0.055) 1px, transparent 1px);
+  background-size: 20px 20px; pointer-events: none; z-index: 0;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: sticky; top: 0; z-index: 100; background: var(--white);
+  border-bottom: var(--border-thick);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; height: 72px;
+}
+.nav-logo img { height: 40px; }
+.nav-links { display: flex; gap: 0; list-style: none; }
+.nav-links li { border-left: var(--border); }
+.nav-links li:last-child { border-right: var(--border); }
+.nav-links a {
+  display: block; padding: .5rem 1.4rem; color: var(--black); text-decoration: none;
+  font-family: var(--font-body); font-weight: 700; font-size: .8rem;
+  letter-spacing: .1em; text-transform: uppercase; transition: background .15s;
+}
+.nav-links a:hover { background: var(--gold); }
+.nav-toggle { display: none; background: none; border: var(--border); padding: .5rem .7rem; cursor: pointer; flex-direction: column; gap: 5px; }
+.nav-toggle span { display: block; width: 22px; height: 2px; background: var(--black); transition: transform .2s, opacity .2s; }
+.nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ─── PAGE HEADER ─── */
+.page-header {
+  position: relative; z-index: 1; background: var(--black);
+  border-bottom: var(--border-thick);
+  padding: 4rem 4rem 3.5rem;
+}
+.page-eyebrow {
+  display: inline-flex; align-items: center; gap: .6rem;
+  background: var(--cyan); border: var(--border);
+  padding: .4rem 1rem; font-family: var(--font-mono); font-size: .65rem;
+  font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  margin-bottom: 1.5rem; width: fit-content; box-shadow: var(--shadow);
+}
+.page-title {
+  font-family: var(--font-display); font-size: clamp(2.8rem,6vw,5.5rem);
+  line-height: .95; letter-spacing: .03em; color: var(--white);
+}
+.page-title .gold { color: var(--gold); }
+
+/* ─── CONTENT ─── */
+.content-wrap { position: relative; z-index: 1; }
+.notice {
+  max-width: 760px; margin: 4rem auto; padding: 0 4rem;
+}
+.notice-card {
+  background: var(--gold); border: var(--border-thick); box-shadow: 10px 10px 0 var(--black);
+  padding: 3rem 3rem 3.2rem; position: relative; overflow: hidden;
+}
+.notice-card::after {
+  content: '✕'; font-family: var(--font-display); font-size: 14rem; line-height: 1;
+  color: rgba(0,0,0,.06); position: absolute; bottom: -2.5rem; right: -1rem; pointer-events: none;
+}
+.notice-thanks {
+  font-family: var(--font-display); font-size: clamp(1.8rem,3vw,2.6rem);
+  letter-spacing: .03em; line-height: 1.1; margin-bottom: 1.8rem; position: relative; z-index: 1;
+}
+.notice-body {
+  font-family: var(--font-body); font-size: 1.1rem; line-height: 1.85;
+  color: rgba(0,0,0,.75); position: relative; z-index: 1;
+}
+.notice-body p + p { margin-top: 1.2rem; }
+.notice-tag {
+  display: inline-block; margin-top: 2rem;
+  font-family: var(--font-mono); font-size: .65rem; font-weight: 700;
+  letter-spacing: .2em; text-transform: uppercase;
+  background: var(--black); color: var(--gold);
+  padding: .5rem 1rem; position: relative; z-index: 1;
+}
+.notice-links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem; }
+.btn {
+  display: inline-block; font-family: var(--font-body); font-weight: 900;
+  font-size: .85rem; letter-spacing: .12em; text-transform: uppercase;
+  text-decoration: none; padding: .9rem 2rem; border: var(--border);
+  background: var(--white); box-shadow: var(--shadow);
+  transition: transform .12s, box-shadow .12s;
+}
+.btn:hover { transform: translate(-3px,-3px); box-shadow: 9px 9px 0 var(--black); }
+
+/* ─── FOOTER ─── */
+footer { position: relative; z-index: 1; background: var(--white); padding: 4rem; display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 4rem; border-bottom: var(--border-thick); border-top: var(--border-thick); }
+.footer-logo img{height:38px;margin-bottom:1.5rem}
+.footer-tagline{font-family:var(--font-body);font-size:.9rem;line-height:1.8;color:rgba(0,0,0,.5);max-width:280px}
+.footer-col-title{font-family:var(--font-display);font-size:1.3rem;letter-spacing:.08em;margin-bottom:1.2rem;border-bottom:2px solid var(--black);padding-bottom:.5rem}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.footer-links a{color:rgba(0,0,0,.55);text-decoration:none;font-family:var(--font-body);font-size:.9rem;transition:color .15s}
+.footer-links a:hover{color:var(--pink)}
+.footer-bottom{position:relative;z-index:1;background:var(--black);padding:1.5rem 4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-copy{font-family:var(--font-mono);font-size:.6rem;color:rgba(255,255,255,.3);letter-spacing:.15em;text-transform:uppercase}
+.footer-heart{font-family:var(--font-display);font-size:.9rem;letter-spacing:.08em;color:var(--pink)}
+.footer-reclamacoes { font-family: var(--font-mono); font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; display: flex; gap: 1.4rem; flex-wrap: wrap; }
+.footer-reclamacoes a {
+  color: rgba(255,255,255,.35); text-decoration: none; display: inline-flex;
+  align-items: center; gap: .4rem; border-bottom: 1px solid rgba(255,255,255,.15);
+  padding-bottom: 1px; transition: color .2s, border-color .2s;
+}
+.footer-reclamacoes a:hover { color: var(--gold); border-color: var(--gold); }
+
+@media (max-width: 900px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--white); border-bottom: var(--border-thick); z-index: 200; }
+  .nav-links.open { display: flex; }
+  .nav-links li { border-left: none; border-right: none; border-top: var(--border); }
+  .nav-links li:last-child { border-right: none; }
+  .nav-links a { padding: 1rem 1.5rem; font-size: .95rem; }
+  .nav-toggle { display: flex; }
+  .page-header { padding: 3rem 1.5rem; }
+  .notice { padding: 0 1.5rem; margin: 3rem auto; }
+  .notice-card { padding: 2.2rem 1.8rem 2.5rem; box-shadow: 7px 7px 0 var(--black); }
+  footer { grid-template-columns: 1fr 1fr; gap: 2.5rem; padding: 3rem 2rem; }
+  footer > div:first-child { grid-column: 1 / -1; }
+  .footer-bottom { padding: 1.5rem 2rem; }
+}
+@media (max-width: 580px) {
+  nav { height: 60px; padding: 0 1rem; }
+  .nav-logo img { height: 32px; }
+  .nav-links { top: 60px; }
+  .page-header { padding: 2.5rem 1rem; }
+  .page-eyebrow { font-size: .6rem; padding: .3rem .7rem; }
+  .notice { padding: 0 1rem; margin: 2.5rem auto; }
+  .notice-card { padding: 1.8rem 1.3rem 2.2rem; }
+  .notice-thanks { font-size: 1.6rem; }
+  .notice-body { font-size: 1rem; }
+  footer { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 1.2rem; }
+  footer > div:first-child { grid-column: auto; }
+  .footer-bottom { padding: 1.2rem; flex-direction: column; text-align: center; gap: .5rem; }
+  .footer-reclamacoes { flex-direction: column; gap: .6rem; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/"><img src="/img/subversa.png" alt="Logo da Subversa"></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="/#manifesto">Manifesto</a></li>
+    <li><a href="/#produtos">Produtos</a></li>
+    <li><a href="/#loja">A Loja</a></li>
+    <li><a href="/#contato">Newsletter</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<header class="page-header">
+  <div class="page-eyebrow">✦ Trabalha connosco</div>
+  <h1 class="page-title">Candidaturas <span class="gold">&amp;</span><br>Recrutamento</h1>
+</header>
+
+<div class="content-wrap">
+  <div class="notice">
+    <div class="notice-card">
+      <div class="notice-thanks">Obrigado pelo teu interesse em fazer parte da Subversa! 🙌</div>
+      <div class="notice-body">
+        <p>Neste momento, a nossa equipa está completa e não temos processos de recrutamento ativos. Por esse motivo, optámos por não receber candidaturas espontâneas de forma a não te deixar sem resposta.</p>
+        <p>Caso surjam oportunidades no futuro, partilharemos todas as novidades diretamente no nosso site e nas redes sociais.</p>
+      </div>
+      <div class="notice-tag">— Equipa Subversa</div>
+      <div class="notice-links">
+        <a href="/" class="btn">← Voltar ao site</a>
+        <a href="https://www.instagram.com/subversa.pt/" class="btn" target="_blank" rel="noopener noreferrer">Seguir no Instagram</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <img src="/img/subversa.png" alt="Subversa">
+    <p class="footer-tagline">Uma concept store para quem acha que presente genérico é coisa do passado. Curadoria com atitude, em Viana do Castelo.</p>
+  </div>
+  <div>
+    <div class="footer-col-title">MENU</div>
+    <ul class="footer-links">
+      <li><a href="/#manifesto">Manifesto</a></li>
+      <li><a href="/#produtos">Produtos</a></li>
+      <li><a href="/#loja">A Loja</a></li>
+      <li><a href="/#contato">Newsletter</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-col-title">CONTACTO</div>
+    <ul class="footer-links">
+      <li><a href="https://www.instagram.com/subversa.pt/" target="_blank">Instagram</a></li>
+      <li><a href="https://www.tiktok.com/@subversa.pt" target="_blank">TikTok</a></li>
+      <li><a href="mailto:ola@subversa.pt">ola@subversa.pt</a></li>
+      <li><a href="https://wa.me/351937606711" target="_blank">Whatsapp</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span class="footer-copy">© 2026 SUBVERSA — TODOS OS DIREITOS RESERVADOS</span>
+  <span class="footer-heart">FEITO COM ♥ EM VIANA</span>
+  <span class="footer-reclamacoes">
+    <a href="/candidaturas.html">💼 Candidaturas e Recrutamento</a>
+    <a href="https://www.livroreclamacoes.pt/inicio" target="_blank" rel="noopener noreferrer">📋 Livro de Reclamações</a>
+  </span>
+</div>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const navLinks = document.getElementById('nav-links');
+  toggle.addEventListener('click', () => {
+    toggle.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      toggle.classList.remove('open');
+      navLinks.classList.remove('open');
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -233,12 +232,15 @@ footer { position: relative; z-index: 1; background: var(--white); padding: 4rem
 .footer-copy{font-family:var(--font-mono);font-size:.6rem;color:rgba(255,255,255,.3);letter-spacing:.15em;text-transform:uppercase}
 .footer-heart{font-family:var(--font-display);font-size:.9rem;letter-spacing:.08em;color:var(--pink)}
 
-/* ─── LIVRO DE RECLAMAÇÕES ─── */
+/* ─── LIVRO DE RECLAMAÇÕES / CANDIDATURAS ─── */
 .footer-reclamacoes {
   font-family: var(--font-mono);
   font-size: .6rem;
   letter-spacing: .1em;
   text-transform: uppercase;
+  display: flex;
+  gap: 1.4rem;
+  flex-wrap: wrap;
 }
 .footer-reclamacoes a {
   color: rgba(255,255,255,.35);
@@ -393,6 +395,7 @@ footer { position: relative; z-index: 1; background: var(--white); padding: 4rem
   footer { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 1.2rem; }
   footer > div:first-child { grid-column: auto; }
   .footer-bottom { padding: 1.2rem 1.2rem; flex-direction: column; text-align: center; gap: .5rem; }
+  .footer-reclamacoes { flex-direction: column; gap: .6rem; align-items: center; }
   .whatsapp-float { bottom: 1.2rem; right: 1.2rem; width: 52px; height: 52px; }
   .whatsapp-float svg { width: 26px; height: 26px; }
 }
@@ -552,9 +555,8 @@ footer { position: relative; z-index: 1; background: var(--white); padding: 4rem
   <span class="footer-copy">© 2026 SUBVERSA — TODOS OS DIREITOS RESERVADOS</span>
   <span class="footer-heart">FEITO COM ♥ EM VIANA</span>
   <span class="footer-reclamacoes">
-    <a href="https://www.livroreclamacoes.pt/inicio" target="_blank" rel="noopener noreferrer">
-      📋 Livro de Reclamações
-    </a>
+    <a href="/candidaturas.html">💼 Candidaturas e Recrutamento</a>
+    <a href="https://www.livroreclamacoes.pt/inicio" target="_blank" rel="noopener noreferrer">📋 Livro de Reclamações</a>
   </span>
 </div>
 <script>
